@@ -31,6 +31,7 @@
 
 html {
   -webkit-text-size-adjust: 100%; /* empêche iOS de grossir le texte tout seul */
+  overflow-x: clip; /* sur mobile, rien ne doit élargir la page (sinon le navigateur dézoome) */
 }
 
 body {
@@ -291,6 +292,7 @@ a {
    ses enfants se placent ainsi directement par rapport au canvas. */
 .about {
   position: relative;
+  overflow-x: clip; /* les lignes du titre géant glissent au scroll : on coupe ce qui dépasse */
   padding: 22vh 0 20vh; /* beaucoup d'air au-dessus et en dessous */
 }
 
@@ -893,6 +895,7 @@ a {
    terminé se pose devant), le message et les liens passent DESSUS. */
 .contact {
   position: relative;
+  overflow-x: clip; /* idem : le titre géant ne doit pas élargir la page */
   display: flex;
   flex-direction: column;
   justify-content: center; /* le titre géant est centré verticalement */
@@ -1059,6 +1062,14 @@ a {
 
   .corridor-label__title {
     font-size: 1.5rem;
+  }
+
+  .hud {
+    min-width: 0; /* l'étiquette peut rétrécir pour tenir dans l'écran */
+  }
+
+  .hud__detail {
+    display: none; /* pas la place sur téléphone : on garde « 01 Maquette » */
   }
 
   .nav {
